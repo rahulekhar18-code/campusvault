@@ -837,15 +837,17 @@ export default function AuthPage() {
         </div>
 
         {/* Security & College Notice Footer */}
-        <div className="bg-gray-50 px-5 sm:px-6 py-3 border-t border-gray-100 text-center space-y-1">
-          <p className="text-[11px] text-gray-400">
-            Secure login for students & admin • YCCE Verified Accounts
+        <div className="bg-gray-50 px-5 sm:px-6 py-3 border-t border-gray-100 text-center space-y-1.5">
+          <p className="text-[11px] text-gray-500 flex flex-wrap items-center justify-center gap-x-1.5">
+            <span>Secure login for students & admin</span>
+            <span>•</span>
+            <span>Contact: <a href="mailto:rahulekhar18@gmail.com" className="text-blue-600 hover:underline font-medium">rahulekhar18@gmail.com</a></span>
           </p>
           <div>
             <button
               type="button"
               onClick={() => setShowTermsModal(true)}
-              className="text-[11px] text-gray-500 hover:text-blue-600 underline font-medium transition"
+              className="text-[11px] text-gray-400 hover:text-blue-600 underline transition"
             >
               Terms of Service & Academic Honor Code
             </button>

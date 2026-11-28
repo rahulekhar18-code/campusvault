@@ -152,7 +152,7 @@ export default function ReadFilesPage({ isBookmarksOnly = false, onOpenRewards }
           <p className="text-xs sm:text-sm text-gray-500 mt-1">
             {isBookmarksOnly 
               ? 'Your quick-access saved notes, formula sheets, and study materials pinned for exams.'
-              : 'Browse and read verified academic resources approved by faculty and administrators.'}
+              : 'Browse and read verified academic resources approved by administrators.'}
           </p>
         </div>
         <div className="flex items-center gap-2 self-start md:self-auto">

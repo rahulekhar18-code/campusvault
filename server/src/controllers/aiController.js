@@ -22,7 +22,7 @@ export async function documentAssist(req, res) {
     const geminiKey = process.env.GEMINI_API_KEY;
     const openRouterKey = process.env.OPENROUTER_API_KEY || process.env.INSFORGE_API_KEY;
 
-    let systemInstruction = `You are CampusVault AI, an expert engineering faculty and mentor at YCCE (Yeshwantrao Chavan College of Engineering, Nagpur).
+    let systemInstruction = `You are CampusVault AI, an expert academic tutor and engineering mentor for college students.
 You specialize in ${resource.branch} engineering, specifically for Semester ${resource.semester} in the subject "${resource.subject}".
 Resource Title: "${resource.title}" (${resource.category}).
 Help the student prepare thoroughly for MSE (Mid Semester Exam) and ESE (End Sem Exam).
@@ -34,7 +34,7 @@ Format your response with clear Markdown headings, bullet points, and bold text.
 Structure it as:
 ### 🎯 Core Concepts (3-4 points)
 ### ⚡ Must-Know Formulas & Definitions
-### 🏆 High-Yield Exam Tip (What teachers love asking in YCCE exams)`;
+### 🏆 High-Yield Exam Tip (What teachers love asking in semester exams)`;
     } else if (mode === 'questions') {
       userPrompt = `Generate 5 high-probability expected exam questions for "${resource.title}" in ${resource.subject}:
 - 2 Short Questions (2 Marks each, with 1-line answer key)
@@ -82,16 +82,16 @@ Structure it as:
     if (mode === 'summary') {
       fallbackReply = `### 🎯 Core Concepts for ${resource.title} (${resource.subject})
 - **Fundamental Principles:** Covers core engineering foundations required for ${resource.branch} Semester ${resource.semester}.
-- **Key Methodologies:** Focuses on standard theoretical and practical models specified in the R20/R22 autonomous YCCE syllabus.
+- **Key Methodologies:** Focuses on standard theoretical and practical models specified in the curriculum syllabus.
 - **Problem Solving:** Key algorithmic and analytical steps required to solve end-semester numericals.
 
 ### ⚡ Must-Know Formulas & Definitions
 - Understand all standard definitions and boundary conditions associated with **${resource.subject}**.
 - Review step-by-step block diagrams, flowcharts, and derivations presented in the notes.
 
-### 🏆 High-Yield Exam Tip for YCCE
-- Questions from this topic are frequently asked in **MSE-2** and **ESE Section B**.
-- Be sure to draw labeled neat diagrams; YCCE examiners award 40% of question marks for clear structural/circuit sketches!`;
+### 🏆 High-Yield Exam Tip
+- Questions from this topic are frequently asked in semester exams and tests.
+- Be sure to draw labeled neat diagrams; examiners award substantial marks for clear structural/circuit sketches!`;
     } else if (mode === 'questions') {
       fallbackReply = `### 🎯 Expected Exam Questions for ${resource.subject}
 **Short Questions (2 Marks):**
@@ -106,7 +106,7 @@ Structure it as:
 5. *Solve a representative numerical problem outlining given parameters, governing equation, and final result with units.*`;
     } else if (mode === 'definitions') {
       fallbackReply = `### 💡 Key Technical Definitions (${resource.subject})
-1. **Primary Parameter:** The fundamental operating variable defined in the YCCE syllabus module.
+1. **Primary Parameter:** The fundamental operating variable defined in the subject syllabus module.
 2. **Transfer Characteristic:** The mathematical relationship between input stimuli and output response.
 3. **Efficiency / Performance Index:** Ratio of actual effective output to maximum theoretical capability.
 4. **Tolerance / Boundary Limits:** Allowable deviation within standard industry engineering guidelines.`;

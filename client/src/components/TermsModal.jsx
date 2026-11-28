@@ -45,7 +45,7 @@ export default function TermsModal({ isOpen, onClose }) {
               <span>1. Institutional Eligibility & Verification</span>
             </h3>
             <p className="text-xs sm:text-sm">
-              Access is strictly restricted to enrolled students, faculty, and administrative staff with verified institutional college email addresses (<code className="bg-gray-100 px-1 py-0.5 rounded text-gray-800">@ycce.in</code>). Sharing your account credentials or facilitating unauthorized external access is strictly prohibited.
+              Access is strictly restricted to enrolled students and administrative staff with verified institutional college email addresses. Sharing your account credentials or facilitating unauthorized external access is strictly prohibited.
             </p>
           </div>
 
