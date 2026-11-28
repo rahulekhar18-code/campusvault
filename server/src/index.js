@@ -14,6 +14,9 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Trust first proxy hop (essential for accurate client IP rate-limiting behind Render/Vercel/Nginx)
+app.set('trust proxy', 1);
+
 app.use(cors({
   origin: true,
   credentials: true

@@ -9,14 +9,22 @@ import {
   getUserRewards
 } from '../controllers/authController.js';
 import { authenticateToken } from '../middleware/authMiddleware.js';
+import {
+  loginRateLimiter,
+  otpRateLimiter,
+  registerRateLimiter
+} from '../middleware/rateLimiter.js';
 
 const router = Router();
 
-router.post('/send-otp', sendOtp);
-router.post('/register', register);
-router.post('/login', login);
-router.post('/forgot-password-otp', forgotPasswordSendOtp);
-router.post('/reset-password', resetPassword);
+// Authentication endpoints with strict rate-limiting against brute force
+router.post('/send-otp', otpRateLimiter, sendOtp);
+router.post('/forgot-password-otp', otpRateLimiter, forgotPasswordSendOtp);
+router.post('/login', loginRateLimiter, login);
+router.post('/register', registerRateLimiter, register);
+router.post('/reset-password', registerRateLimiter, resetPassword);
+
+// Authenticated session profile endpoints
 router.get('/me', authenticateToken, getMe);
 router.get('/rewards', authenticateToken, getUserRewards);
 
