@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import helmet from 'helmet';
 import dotenv from 'dotenv';
 import authRoutes from './routes/authRoutes.js';
 import resourceRoutes from './routes/resourceRoutes.js';
@@ -16,6 +17,12 @@ const PORT = process.env.PORT || 5000;
 
 // Trust first proxy hop (essential for accurate client IP rate-limiting behind Render/Vercel/Nginx)
 app.set('trust proxy', 1);
+
+// Security headers via Helmet
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: "cross-origin" },
+  contentSecurityPolicy: false // Kept false for API server so client assets & downloads are unhindered
+}));
 
 app.use(cors({
   origin: true,

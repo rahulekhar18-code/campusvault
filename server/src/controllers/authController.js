@@ -243,13 +243,61 @@ export async function login(req, res) {
       return res.status(401).json({ error: 'Invalid email or password' });
     }
 
+    // Account Lockout Protection: Check if account is currently locked
+    if (user.lockedUntil && new Date() < new Date(user.lockedUntil)) {
+      const waitMinutes = Math.max(1, Math.ceil((new Date(user.lockedUntil) - new Date()) / (60 * 1000)));
+      return res.status(423).json({
+        error: `Account temporarily locked due to multiple failed login attempts. Please try again in ${waitMinutes} minute${waitMinutes > 1 ? 's' : ''} or use "Forgot Password" to unlock.`
+      });
+    }
+
     if (!user.isVerified) {
       return res.status(403).json({ error: 'Account not verified. Please register or verify with OTP.' });
     }
 
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
-      return res.status(401).json({ error: 'Invalid email or password' });
+      const currentAttempts = (user.failedLoginAttempts || 0) + 1;
+
+      if (currentAttempts >= 5) {
+        const lockoutDuration = 15 * 60 * 1000; // 15 minutes lockout
+        const lockedUntil = new Date(Date.now() + lockoutDuration);
+
+        await prisma.user.update({
+          where: { id: user.id },
+          data: {
+            failedLoginAttempts: currentAttempts,
+            lockedUntil
+          }
+        });
+
+        return res.status(423).json({
+          error: 'Account locked for 15 minutes due to 5 consecutive failed login attempts. You can wait or use "Forgot Password" to unlock immediately.'
+        });
+      }
+
+      await prisma.user.update({
+        where: { id: user.id },
+        data: {
+          failedLoginAttempts: currentAttempts
+        }
+      });
+
+      const remainingAttempts = 5 - currentAttempts;
+      return res.status(401).json({
+        error: `Invalid email or password. (${remainingAttempts} attempt${remainingAttempts > 1 ? 's' : ''} remaining before account lock)`
+      });
+    }
+
+    // Reset any previous failed attempts or expired lockouts upon successful login
+    if (user.failedLoginAttempts > 0 || user.lockedUntil) {
+      await prisma.user.update({
+        where: { id: user.id },
+        data: {
+          failedLoginAttempts: 0,
+          lockedUntil: null
+        }
+      });
     }
 
     // Secure backend role verification: Ensure admin role is accurate
@@ -458,6 +506,8 @@ export async function resetPassword(req, res) {
         password: hashedPassword,
         otp: null,
         otpExpiresAt: null,
+        failedLoginAttempts: 0,
+        lockedUntil: null,
         isVerified: true
       },
       select: {
